@@ -154,7 +154,7 @@ export default function SideBar() {
 
                 <div
                     className={cn(
-                        'sidebar-collapse-section flex flex-row justify-between itemc-center px-3',
+                        'sidebar-collapse-section flex shrink-0 flex-row items-center justify-between px-3',
                     )}
                 >
                     <p className="text-xs font-semibold text-sidebar-foreground/60">
@@ -165,7 +165,7 @@ export default function SideBar() {
                         <TooltipTrigger>
                             <LucideIcons.RefreshCcw
                                 className={cn(
-                                    'size-3.5 cursor-pointer',
+                                    'size-3.5 cursor-pointer text-sidebar-foreground/60 transition-colors hover:text-sidebar-foreground',
                                     isAssetListLoading && 'animate-spin',
                                 )}
                                 onClick={() => {
@@ -183,7 +183,7 @@ export default function SideBar() {
 
                 <div
                     className={cn(
-                        'sidebar-collapse-section max-h-full overflow-auto px-2 pb-2',
+                        'sidebar-collapse-section min-h-0 flex-1 overflow-auto px-2 pb-2',
                     )}
                 >
                     <ThreadList />
