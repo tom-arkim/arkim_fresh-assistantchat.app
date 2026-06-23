@@ -62,6 +62,12 @@ export default function ActionPopover({
         setOpen(true);
     };
 
+    // Shared styling for the popover action items so each one reads clearly as
+    // an interactive button: pointer cursor, rounded hover highlight, smooth
+    // transition, pressed feedback, and a keyboard focus ring.
+    const actionItemBase =
+        'flex w-full cursor-pointer flex-row items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50';
+
     return (
         <>
             <Popover onOpenChange={onOpenChange}>
@@ -69,15 +75,15 @@ export default function ActionPopover({
                 <PopoverContent
                     side={side}
                     align={align ?? 'end'}
-                    className="flex flex-col gap-1 justify-start w-42 py-2 px-0 rounded-md"
+                    className="flex flex-col gap-1 justify-start w-42 py-2 px-1 rounded-md"
                 >
                     <button
                         type="button"
                         className={cn(
-                            'flex flex-row items-center gap-2 text-start w-full py-1.5 px-2 text-sm',
+                            actionItemBase,
                             colored
-                                ? 'text-success hover:bg-success/15'
-                                : 'hover:bg-muted',
+                                ? 'text-success hover:bg-success/20 active:bg-success/30'
+                                : 'hover:bg-muted active:bg-muted/70',
                         )}
                         onClick={() => loadDialog('report')}
                     >
@@ -87,10 +93,10 @@ export default function ActionPopover({
                     <button
                         type="button"
                         className={cn(
-                            'flex flex-row items-center gap-2 text-start w-full py-1.5 px-2 text-sm',
+                            actionItemBase,
                             colored
-                                ? 'text-destructive hover:bg-destructive/15'
-                                : 'hover:bg-muted',
+                                ? 'text-destructive hover:bg-destructive/20 active:bg-destructive/30'
+                                : 'hover:bg-muted active:bg-muted/70',
                         )}
                         onClick={() => loadDialog('close')}
                     >
@@ -101,8 +107,8 @@ export default function ActionPopover({
                         <button
                             type="button"
                             className={cn(
-                                'flex flex-row items-center gap-2 text-start w-full py-1.5 px-2 text-sm',
-                                'hover:bg-muted',
+                                actionItemBase,
+                                'hover:bg-muted active:bg-muted/70',
                             )}
                             onClick={() => setWorkOrderDialogOpen(true)}
                         >
