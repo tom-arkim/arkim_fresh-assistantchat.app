@@ -78,6 +78,13 @@ export default function ThreadPage() {
         setOpen(true);
     };
 
+    // Shared interaction styling for the thread action buttons (Report / Close
+    // / Create WO). Inline styles can't express :hover, so the hover/active/
+    // focus affordances live here as utilities: a subtle lift + shadow +
+    // brightness on hover, a pressed state on click, and a keyboard focus ring.
+    const actionBtnClass =
+        'type-body transition duration-150 ease-out hover:-translate-y-px hover:shadow-md hover:brightness-95 active:translate-y-0 active:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-col)]';
+
     const scrollRAFRef = useRef<number | null>(null);
 
     // tracks whether user has manually paused auto-scroll (by scrolling up or closing timeline)
@@ -290,7 +297,7 @@ export default function ThreadPage() {
                                         {/* Report — sage/checkCircle treatment */}
                                         <button
                                             onClick={() => loadDialog('report')}
-                                            className="type-body"
+                                            className={actionBtnClass}
                                             style={{
                                                 display: 'inline-flex',
                                                 alignItems: 'center',
@@ -303,7 +310,6 @@ export default function ThreadPage() {
                                                 color: 'var(--st-done)',
                                                 border: '1px solid color-mix(in srgb, var(--st-done) 28%, transparent)',
                                                 cursor: 'pointer',
-                                                transition: 'filter 140ms',
                                             }}
                                         >
                                             <CheckCircle2 className="size-4" />{' '}
@@ -313,7 +319,7 @@ export default function ThreadPage() {
                                         {/* Close — neutral/quiet */}
                                         <button
                                             onClick={() => loadDialog('close')}
-                                            className="type-body"
+                                            className={actionBtnClass}
                                             style={{
                                                 display: 'inline-flex',
                                                 alignItems: 'center',
@@ -325,7 +331,6 @@ export default function ThreadPage() {
                                                 color: 'var(--muted-col)',
                                                 border: '1px solid var(--border-col)',
                                                 cursor: 'pointer',
-                                                transition: 'background 140ms',
                                             }}
                                         >
                                             <Archive className="size-4" /> Close
@@ -337,7 +342,7 @@ export default function ThreadPage() {
                                                 onClick={() =>
                                                     setWorkOrderDialogOpen(true)
                                                 }
-                                                className="type-body"
+                                                className={actionBtnClass}
                                                 style={{
                                                     display: 'inline-flex',
                                                     alignItems: 'center',
@@ -350,7 +355,6 @@ export default function ThreadPage() {
                                                     color: 'var(--on-accent)',
                                                     border: 'none',
                                                     cursor: 'pointer',
-                                                    transition: 'filter 140ms',
                                                 }}
                                             >
                                                 <ClipboardList className="size-4" />{' '}
