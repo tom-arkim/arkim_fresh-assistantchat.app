@@ -78,13 +78,6 @@ export default function ThreadPage() {
         setOpen(true);
     };
 
-    // Shared interaction styling for the thread action buttons (Report / Close
-    // / Create WO). Inline styles can't express :hover, so the hover/active/
-    // focus affordances live here as utilities: a subtle lift + shadow +
-    // brightness on hover, a pressed state on click, and a keyboard focus ring.
-    const actionBtnClass =
-        'type-body transition duration-150 ease-out hover:-translate-y-px hover:shadow-md hover:brightness-95 active:translate-y-0 active:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-col)]';
-
     const scrollRAFRef = useRef<number | null>(null);
 
     // tracks whether user has manually paused auto-scroll (by scrolling up or closing timeline)
@@ -297,20 +290,7 @@ export default function ThreadPage() {
                                         {/* Report — sage/checkCircle treatment */}
                                         <button
                                             onClick={() => loadDialog('report')}
-                                            className={actionBtnClass}
-                                            style={{
-                                                display: 'inline-flex',
-                                                alignItems: 'center',
-                                                gap: 6,
-                                                fontWeight: 600,
-                                                padding: '9px 16px',
-                                                borderRadius: 3,
-                                                background:
-                                                    'var(--st-done-fill)',
-                                                color: 'var(--st-done)',
-                                                border: '1px solid color-mix(in srgb, var(--st-done) 28%, transparent)',
-                                                cursor: 'pointer',
-                                            }}
+                                            className="type-body thread-action-btn thread-action-btn--report"
                                         >
                                             <CheckCircle2 className="size-4" />{' '}
                                             Report
@@ -319,19 +299,7 @@ export default function ThreadPage() {
                                         {/* Close — neutral/quiet */}
                                         <button
                                             onClick={() => loadDialog('close')}
-                                            className={actionBtnClass}
-                                            style={{
-                                                display: 'inline-flex',
-                                                alignItems: 'center',
-                                                gap: 6,
-                                                fontWeight: 600,
-                                                padding: '9px 16px',
-                                                borderRadius: 3,
-                                                background: 'var(--surface-2)',
-                                                color: 'var(--muted-col)',
-                                                border: '1px solid var(--border-col)',
-                                                cursor: 'pointer',
-                                            }}
+                                            className="type-body thread-action-btn thread-action-btn--close"
                                         >
                                             <Archive className="size-4" /> Close
                                         </button>
@@ -342,20 +310,7 @@ export default function ThreadPage() {
                                                 onClick={() =>
                                                     setWorkOrderDialogOpen(true)
                                                 }
-                                                className={actionBtnClass}
-                                                style={{
-                                                    display: 'inline-flex',
-                                                    alignItems: 'center',
-                                                    gap: 6,
-                                                    fontWeight: 600,
-                                                    padding: '9px 16px',
-                                                    borderRadius: 3,
-                                                    background:
-                                                        'var(--accent-col)',
-                                                    color: 'var(--on-accent)',
-                                                    border: 'none',
-                                                    cursor: 'pointer',
-                                                }}
+                                                className="type-body thread-action-btn thread-action-btn--wo"
                                             >
                                                 <ClipboardList className="size-4" />{' '}
                                                 Create WO
