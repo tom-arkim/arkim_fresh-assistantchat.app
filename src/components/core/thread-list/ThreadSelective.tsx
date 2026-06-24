@@ -72,10 +72,17 @@ export default function ThreadSelective() {
                         >
                             <div
                                 className={clsx(
-                                    'sticky top-0 z-1 bg-card flex-1 hover:bg-sidebar-accent group/assetTab',
+                                    // Opaque base (bg-card) keeps the pinned
+                                    // header solid so threads scrolling beneath
+                                    // it can't bleed through; the translucent
+                                    // accent tint rides on a ::before layer that
+                                    // sits above the base but below the label.
+                                    'sticky top-0 z-1 isolate flex-1 bg-card group/assetTab',
+                                    'before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-md before:content-[""] before:transition-colors',
+                                    'hover:before:bg-sidebar-accent',
                                     'rounded-md flex items-center justify-between text-sm cursor-pointer',
                                     {
-                                        'bg-sidebar-accent font-medium':
+                                        'before:bg-sidebar-accent font-medium':
                                             asset.id === currentAssetId,
                                     },
                                 )}
